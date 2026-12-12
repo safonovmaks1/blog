@@ -1,30 +1,41 @@
-Области хранение данных:
+# Blog Frontend
 
-- база данных на json-сервере
-- BFF
-- redux store
+This directory contains the React client for the [Blog Platform](../README.md).
 
-Сущности приложения:
+## Responsibilities
 
-- пользовател: БД (список пользователей), BFF (сессия текущего), store (отображение в браузере)
-- роль пользователя: БД (список ролей), BFF (сессия пользователя), store (использование на клиенте)
-- статья: БД (список статей), store (отображение в браузере)
-- комментарий: БД (список комментарий), store (отображение в браузере)
+- React application routes and page layouts.
+- Login and registration forms.
+- Posts, comments, and user-facing views.
+- Redux state and asynchronous actions.
+- Client-side session restoration.
 
-Таблицы БД:
+## Technology
 
-- пользователи - users: id / login / password / registered_at / role_id
-- роли - roles: id / name
-- статьи - posts: id / title / image_url / content / published_at
-- комментарии - comments: id / author_id / post_id / content / published_at
+- React 19
+- Create React App
+- React Router 7
+- Redux 5, React Redux, Redux Thunk
+- React Hook Form and Yup
+- Styled Components
 
-Схема состояния на BFF:
+## Development
 
-- сессия текущего пользователя: login / password / role
+Requirements: Node.js and npm.
 
-Схема для redux store (на клиенте)
+```bash
+npm install
+npm start
+```
 
-- user: id / login / roleId / session
-- posts: массив post: id / title / imageUrl / publishedAt / commentsCount
-- post: id / title / imageUrl / content / publishedAt / comments: массив comment: id / author / content / publishedAt
-- users: массив user: id / login / registeredAt / role
+The development proxy forwards API requests to `http://localhost:3001`. Start the backend in a separate terminal; see [backend instructions](../backend/README.md).
+
+Create a production build:
+
+```bash
+npm run build
+```
+
+The generated `build/` directory is served by the backend in the production-style setup.
+
+See the root README for the complete project overview.
